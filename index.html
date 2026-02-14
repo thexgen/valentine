@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For My Panda 🐼</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Comic Sans MS', cursive;
+    background: linear-gradient(45deg, #ff758c, #ff7eb3, #fad0c4);
+    overflow: hidden;
+    text-align: center;
+    color: white;
+}
+
+/* Countdown Screen */
+#countdownScreen {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 80px;
+}
+
+/* Main Content Hidden Initially */
+#mainContent {
+    display: none;
+    height: 100vh;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+/* Buttons */
+button {
+    padding: 12px 28px;
+    font-size: 20px;
+    margin: 10px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#yesBtn {
+    background-color: #00c853;
+    color: white;
+}
+
+#yesBtn:hover {
+    transform: scale(1.1);
+}
+
+#noBtn {
+    background-color: #d50000;
+    color: white;
+    position: absolute;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    font-size: 20px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="countdownScreen">3</div>
+
+<div id="mainContent">
+    <h1>Shiddhi 🐼🐱💖</h1>
+    <p>You’re my sworn enemy… but the kind I secretly love way too much. 😏 You adore Billu so much that instead of hickeys, you leave the cutest little claw marks on me — and honestly, I don’t even complain because they last longer. 😅🐾🐱 And the real damage? You’ve completely stolen my whole heart. 💕</p>
+    <h2>Will you be my Valentine? 💘✨</h2>
+
+    <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+    <button id="noBtn">No 😜</button>
+</div>
+
+<script>
+
+/* Countdown */
+let count = 3;
+let countdownEl = document.getElementById("countdownScreen");
+let mainContent = document.getElementById("mainContent");
+
+let countdownInterval = setInterval(() => {
+    count--;
+    if (count > 0) {
+        countdownEl.innerText = count;
+    } else {
+        clearInterval(countdownInterval);
+        countdownEl.style.display = "none";
+        mainContent.style.display = "flex";
+        startHearts();
+    }
+}, 1000);
+
+/* Floating Hearts */
+function startHearts() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+
+/* Yes Click */
+function yesClicked() {
+    document.body.innerHTML = `
+    <div style="display:flex;justify-content:center;align-items:center;height:100vh;flex-direction:column;">
+        <h1 style="font-size:50px;">YAYYYY SHIDDHI 😭💖</h1>
+        <p style="font-size:28px;">I love you sooooo much 🐼🐱✨</p>
+        <p style="font-size:30px;">Forever mine 💍💘</p>
+    </div>
+    `;
+}
+
+/* No Button Teasing */
+let noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", function() {
+    let x = Math.random() * (window.innerWidth - 100);
+    let y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    noBtn.style.transform = "scale(0.7)";
+
+    const messages = [
+        "Ayeee no cheating 😜",
+        "Only YES allowed 🐼",
+        "Billu can't say no 🐱",
+        "Nice try 😂",
+        "Panda wants YES 🐼💖"
+    ];
+
+    noBtn.innerText = messages[Math.floor(Math.random() * messages.length)];
+});
+</script>
+
+</body>
+</html>
